@@ -46,7 +46,7 @@ Premium black-and-white portfolio introduction and independent project showcases
 ├── sitemap.xml
 ├── _headers
 ├── assets/
-│   ├── project-covers/       # V4-local desktop/mobile artwork
+│   ├── v4-navigation.css / v4-navigation.js\n│   ├── v4-contact.css / v4-contact.js\n│   ├── project-covers/       # V4-local desktop/mobile artwork
 │   └── *-Mac-Screen.html     # Static visual preview documents
 ├── showcase/                 # Nine independent project pages
 ├── docs/
