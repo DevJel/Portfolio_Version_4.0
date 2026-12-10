@@ -21,5 +21,12 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check assets/v4-navigation.js
+          node --check assets/v4-contact.js
+          node --input-type=module --check < functions/api/contact.js
+          node --input-type=module --check < worker/mailer.js
+          node --input-type=module --check < worker/smtp.js
       - name: Validate V4 pages and assets
         run: node scripts/validate-site.mjs
