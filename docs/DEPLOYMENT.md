@@ -14,7 +14,7 @@
 2. Confirm the GitHub Actions **V4 static quality** workflow passes.
 3. In Cloudflare Pages, verify a production deployment was created from the latest `main` commit.
 4. Wait for deployment status to become successful.
-5. Open the homepage and all nine routes in the root README.
+5. Open the homepage, contact page, and all nine project routes in the root README.
 6. Test Contact, Resume, carousels, responsive layouts, and the 404 page.
 
 ## Contact form service binding
