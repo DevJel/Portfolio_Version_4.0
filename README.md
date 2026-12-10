@@ -5,7 +5,8 @@ Premium black-and-white portfolio introduction and independent project showcases
 - **Live site:** https://jelvan-portfolio-introduction.pages.dev/
 - **Repository:** https://github.com/DevJel/Portfolio_Version_4.0
 - **Production branch:** `main`
-- **Contact:** [rjelvan.bdm@operavaglobal.com](mailto:rjelvan.bdm@operavaglobal.com)
+- **Contact page:** [/contact/](https://jelvan-portfolio-introduction.pages.dev/contact/)
+- **Direct email:** [rjelvan.bdm@operavaglobal.com](mailto:rjelvan.bdm@operavaglobal.com)
 - **Resume:** [Jelvan_Ricolcol_Resume.pdf](./Jelvan_Ricolcol_Resume.pdf)
 
 ## Experience
@@ -13,7 +14,9 @@ Premium black-and-white portfolio introduction and independent project showcases
 - Responsive, premium monochrome introduction page.
 - Nine selected project cards, each with a manually navigable desktop/mobile cover carousel.
 - Nine dedicated internal V4 project routes.
-- Contact and resume actions on the introduction and project pages.
+- Global accessible hamburger menu on the introduction and all project showcases.
+- Dedicated contact page with validated inquiry form, automatic visitor confirmation, private inquiry delivery, honeypot protection, and direct email/social links.
+- Contact and resume actions available from the global menu and contact page.
 - Local project artwork and static preview documents; no dependency on the legacy portfolio for routing or cover images.
 - Page descriptions, canonical URLs, Open Graph metadata, custom favicon, 404 page, sitemap, robots policy, and Cloudflare Pages response headers.
 
@@ -86,7 +89,7 @@ Cloudflare Pages should publish the repository root directly:
 - Build command: none
 - Build output directory: repository root
 
-See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md). A successful GitHub commit or workflow does not prove Cloudflare has deployed it; verify the deployed commit SHA in Cloudflare Pages.
+The Pages Functions contact endpoint uses a Cloudflare service binding named `MAILER` and the `CONTACT_TO` variable. Configure the service binding to the SES mailer Worker in the same Cloudflare account. See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md). A successful GitHub commit or workflow does not prove Cloudflare has deployed it; verify the deployed commit SHA in Cloudflare Pages.
 
 ## Presentation and privacy
 
