@@ -15,7 +15,7 @@
     }catch(_){}
   };
   form.addEventListener("submit",async event=>{
-    event.preventDefault();
+    event.preventDefault();\n    if (!form.reportValidity()) return;
     status.className="v4-contact-status";status.textContent="Sending your message…";
     button.disabled=true;button.textContent="Sending…";
     const data=Object.fromEntries(new FormData(form).entries());
