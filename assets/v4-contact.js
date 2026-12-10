@@ -11,12 +11,12 @@
         osc.type="sine";osc.frequency.setValueAtTime(frequency,at);
         gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.08,at+.018);gain.gain.exponentialRampToValueAtTime(.0001,at+.2);
         osc.connect(gain);gain.connect(ctx.destination);osc.start(at);osc.stop(at+.22);
-      });setTimeout(()=>ctx.close().catch(()=>{}),700);
+      });
     }catch(_){}
   };
   form.addEventListener("submit",async event=>{
     event.preventDefault();\n    if (!form.reportValidity()) return;
-    status.className="v4-contact-status";status.textContent="Sending your message…";
+    unlockChime();\n    status.className="v4-contact-status";status.textContent="Sending your message…";
     button.disabled=true;button.textContent="Sending…";
     const data=Object.fromEntries(new FormData(form).entries());
     try{
