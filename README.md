@@ -119,3 +119,8 @@ Deploy the mailer and configure its secrets in the **same Cloudflare account as 
 - Do not redirect project routes to the legacy portfolio.
 - Keep cover artwork self-contained under `assets/`.
 - Update this README and `sitemap.xml` when routes change.
+
+---
+
+**Repository visibility:** Public  
+**GitHub repository:** [DevJel/Portfolio_Version_4.0](https://github.com/DevJel/Portfolio_Version_4.0)
