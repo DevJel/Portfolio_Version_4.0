@@ -6,7 +6,7 @@
   "services": [
     {
       "binding": "MAILER",
-      "service": "jelvan-portfolio-mailer"
+      "service": "jelvan-portfolio-v4-mailer"
     }
   ],
   "vars": {
