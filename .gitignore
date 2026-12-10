@@ -1,0 +1,18 @@
+# Local operating-system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local development and generated output
+node_modules/
+dist/
+build/
+coverage/
+*.log
+
+# Environment and credential files — never publish secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
