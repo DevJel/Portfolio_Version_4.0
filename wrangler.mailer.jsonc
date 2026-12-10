@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jelvan-portfolio-v4-mailer",
+  "main": "worker/mailer.js",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": false,
+  "observability": { "enabled": true },
+  "vars": {
+    "MAIL_FROM": "hello@work.jelvan.pro"
+  }
+}
