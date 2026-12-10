@@ -24,7 +24,7 @@ Premium black-and-white portfolio introduction and independent project showcase 
 | Online Printing Store | [`/showcase/online-printing-store/`](./showcase/online-printing-store/) |
 | Developers Playground — DevAI | [`/showcase/developers-playground/`](./showcase/developers-playground/) |
 
-Each route has its own visual treatment, project overview, cover carousel, and Contact / Resume actions. Live product links are included only where a product destination is known. Some screenshots are loaded from the portfolio's published static media; those are image sources, not navigation destinations.
+Each route has its own visual treatment, project overview, cover carousel, and Contact / Resume actions. Live product links are included only where a product destination is known. Project cover artwork and preview assets are stored within this V4 repository.
 
 ## Repository structure
 
@@ -32,6 +32,7 @@ Each route has its own visual treatment, project overview, cover carousel, and C
 index.html
 Jelvan_Ricolcol_Resume.pdf
 assets/
+  project-covers/  # V4-local desktop and mobile project cover artwork
   Bolekpad-Mac-Screen.html
   Discovery-Mac-Screen.html
   Jelhr-Mac-Screen.html
