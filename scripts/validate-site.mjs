@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const routes = [
+  "contact/index.html",
   "showcase/leadmaster/index.html",
   "showcase/proctorava/index.html",
   "showcase/jels-kitchenwares/index.html",
@@ -35,7 +36,7 @@ function localTarget(page, raw) {
   if (!path.extname(target) && exists(path.relative(root, target + ".html"))) return target + ".html";
   return target;
 }
-for (const file of ["index.html","404.html","Jelvan_Ricolcol_Resume.pdf","favicon.svg","robots.txt","sitemap.xml","_headers"]) {
+for (const file of ["index.html","404.html","Jelvan_Ricolcol_Resume.pdf","favicon.svg","robots.txt","sitemap.xml","_headers","wrangler.jsonc","functions/api/contact.js","assets/v4-navigation.css","assets/v4-navigation.js","assets/v4-contact.css","assets/v4-contact.js"]) {
   if (!exists(file)) errors.push("Missing required root file: " + file);
 }
 for (const route of routes) if (!exists(route)) errors.push("Missing project route: " + route);
@@ -57,13 +58,15 @@ for (const file of htmlFiles) {
   }
 }
 const sitemap = exists("sitemap.xml") ? fs.readFileSync(path.join(root,"sitemap.xml"),"utf8") : "";
-for (const route of ["/", ...routes.map(route => "/" + route.replace(/index\.html$/, ""))]) {
+for (const route of ["/", "/contact/", ...routes.map(route => "/" + route.replace(/index\.html$/, ""))]) {
   if (!sitemap.includes(route)) errors.push("sitemap.xml missing route " + route);
 }
+if (!fs.readFileSync(path.join(root,"functions/api/contact.js"),"utf8").includes("CONFIRMATION_BCC")) errors.push("Contact function is missing visitor confirmation BCC rule");
+if (!fs.readFileSync(path.join(root,"wrangler.jsonc"),"utf8").includes('"binding": "MAILER"')) errors.push("Pages configuration is missing the mailer service binding");
 if (errors.length) {
   console.error("V4 site validation failed:");
   for (const error of errors) console.error(" - " + error);
   process.exitCode = 1;
 } else {
-  console.log("V4 site validation passed: " + htmlFiles.length + " HTML documents, " + routes.length + " project routes, local references, metadata, and sitemap.");
+  console.log("V4 site validation passed: " + htmlFiles.length + " HTML documents, " + routes.length + " project routes plus contact page, local references, metadata, and sitemap.");
 }
