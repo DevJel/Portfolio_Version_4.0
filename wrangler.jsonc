@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jelvan-portfolio-introduction",
+  "pages_build_output_dir": ".",
+  "compatibility_date": "2026-12-10",
+  "services": [
+    {
+      "binding": "MAILER",
+      "service": "jelvan-portfolio-mailer"
+    }
+  ],
+  "vars": {
+    "CONTACT_TO": "hello@work.jelvan.pro"
+  }
+}
