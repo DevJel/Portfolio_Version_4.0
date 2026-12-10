@@ -47,7 +47,8 @@ for (const route of routes) {
 const htmlFiles = walk(root).filter(file => file.endsWith(".html") && !path.relative(root, file).startsWith("assets" + path.sep));
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
-  const rel = path.relative(root, file);\n  if ((rel === "index.html" || rel.startsWith("contact/") || rel.startsWith("showcase/")) && (!html.includes("/assets/v4-navigation.css") || !html.includes("/assets/v4-navigation.js"))) errors.push(rel + ": missing shared V4 menu");
+  const rel = path.relative(root, file);
+  if ((rel === "index.html" || rel.startsWith("contact/") || rel.startsWith("showcase/")) && (!html.includes("/assets/v4-navigation.css") || !html.includes("/assets/v4-navigation.js"))) errors.push(rel + ": missing shared V4 menu");
   if (!/<html\b[^>]*\blang=/i.test(html)) errors.push(rel + ": missing html lang");
   if (!/<title>[^<]+<\/title>/i.test(html)) errors.push(rel + ": missing title");
   if (rel !== "404.html" && !/<meta\s+name=["']description["']/i.test(html)) errors.push(rel + ": missing meta description");
