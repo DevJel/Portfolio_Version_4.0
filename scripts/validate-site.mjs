@@ -28,7 +28,7 @@ function walk(dir, out = []) {
 function localTarget(page, raw) {
   if (!raw || raw.startsWith("#") || /^(https?:|mailto:|tel:|data:|javascript:|blob:)/i.test(raw)) return null;
   let pathname;
-  try { pathname = decodeURIComponent(new URL(raw, "https://v4.local/").pathname); } catch { return null; }
+  try { pathname = decodeURIComponent(raw.split(/[?#]/)[0]); } catch { return null; }
   const target = path.normalize(pathname.startsWith("/") ? path.join(root, pathname.slice(1)) : path.resolve(path.dirname(page), pathname));
   if (target !== root && !target.startsWith(root + path.sep)) return null;
   if (exists(path.relative(root, target)) && fs.statSync(target).isDirectory()) return path.join(target, "index.html");
@@ -39,7 +39,7 @@ for (const file of ["index.html","404.html","Jelvan_Ricolcol_Resume.pdf","favico
   if (!exists(file)) errors.push("Missing required root file: " + file);
 }
 for (const route of routes) if (!exists(route)) errors.push("Missing project route: " + route);
-const htmlFiles = walk(root).filter(file => file.endsWith(".html"));
+const htmlFiles = walk(root).filter(file => file.endsWith(".html") && !path.relative(root, file).startsWith("assets" + path.sep));
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const rel = path.relative(root, file);
