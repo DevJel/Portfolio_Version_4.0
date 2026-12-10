@@ -24,10 +24,22 @@ The V4 contact page submits to the same-origin Pages Function at `/api/contact`.
 The Pages Function requires these bindings in the V4 Cloudflare account:
 
 - Service binding name: `MAILER`
-- Service target: `jelvan-portfolio-mailer` (the dedicated SES mail relay)
+- Service target: `jelvan-portfolio-v4-mailer` (the dedicated SES mail relay)
 - Variable: `CONTACT_TO=hello@work.jelvan.pro`
 
-The mail relay must exist in the same Cloudflare account as the Pages project because Cloudflare service bindings are account-scoped. Keep SES SMTP credentials in Cloudflare Secrets Store / Worker secrets; never put credentials in this repository. The relay must accept the existing two-message portfolio workflow and only allow the expected inquiry plus visitor-confirmation pair.
+The V4 repository now contains an isolated mail relay in `worker/mailer.js` and `worker/smtp.js`. Deploy it in the same Cloudflare account as the Pages project using `wrangler.mailer.jsonc`. Service bindings are account-scoped, so do not point the V4 Pages Function at the old portfolio account's Worker. Store SES SMTP credentials as Worker secrets; never put credentials in this repository. The relay only allows the expected inquiry plus visitor-confirmation pair.
+
+Deploy the mail relay from the repository root:
+
+```bash
+npx wrangler deploy --config wrangler.mailer.jsonc
+npx wrangler secret put SES_SMTP_HOST --config wrangler.mailer.jsonc
+npx wrangler secret put SES_SMTP_PORT --config wrangler.mailer.jsonc
+npx wrangler secret put SES_SMTP_USERNAME --config wrangler.mailer.jsonc
+npx wrangler secret put SES_SMTP_PASSWORD --config wrangler.mailer.jsonc
+```
+
+Enter each SES value only at the interactive secret prompt. Do not commit a `.dev.vars` file or put credentials in `wrangler*.jsonc`.
 
 After configuring the binding, send a real test from `/contact/` and confirm both messages are delivered. Do not report the form as production-ready until this test succeeds.
 
