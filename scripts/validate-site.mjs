@@ -36,7 +36,7 @@ function localTarget(page, raw) {
   if (!path.extname(target) && exists(path.relative(root, target + ".html"))) return target + ".html";
   return target;
 }
-for (const file of ["index.html","404.html","Jelvan_Ricolcol_Resume.pdf","favicon.svg","robots.txt","sitemap.xml","_headers","wrangler.jsonc","functions/api/contact.js","assets/v4-navigation.css","assets/v4-navigation.js","assets/v4-contact.css","assets/v4-contact.js"]) {
+for (const file of ["index.html","404.html","Jelvan_Ricolcol_Resume.pdf","favicon.svg","robots.txt","sitemap.xml","_headers","wrangler.jsonc","wrangler.mailer.jsonc","functions/api/contact.js","worker/mailer.js","worker/smtp.js","assets/v4-navigation.css","assets/v4-navigation.js","assets/v4-contact.css","assets/v4-contact.js"]) {
   if (!exists(file)) errors.push("Missing required root file: " + file);
 }
 for (const route of routes) if (!exists(route)) errors.push("Missing project route: " + route);
@@ -63,6 +63,9 @@ for (const route of ["/", "/contact/", ...routes.map(route => "/" + route.replac
 }
 if (!fs.readFileSync(path.join(root,"functions/api/contact.js"),"utf8").includes("CONFIRMATION_BCC")) errors.push("Contact function is missing visitor confirmation BCC rule");
 if (!fs.readFileSync(path.join(root,"wrangler.jsonc"),"utf8").includes('"binding": "MAILER"')) errors.push("Pages configuration is missing the mailer service binding");
+if (!fs.readFileSync(path.join(root,"wrangler.jsonc"),"utf8").includes('"binding": "MAILER"')) errors.push("Pages configuration is missing the mailer service binding");
+if (!fs.readFileSync(path.join(root,"wrangler.jsonc"),"utf8").includes('"service": "jelvan-portfolio-v4-mailer"')) errors.push("Pages configuration is not bound to the isolated V4 mailer");
+if (!fs.readFileSync(path.join(root,"wrangler.mailer.jsonc"),"utf8").includes('"name": "jelvan-portfolio-v4-mailer"')) errors.push("V4 mailer deployment configuration is missing or misnamed");
 if (errors.length) {
   console.error("V4 site validation failed:");
   for (const error of errors) console.error(" - " + error);
