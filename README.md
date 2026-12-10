@@ -1,71 +1,106 @@
-# Jelvan Ricolcol — Portfolio Version 4.0
+# Jelvan Ricolcol — Portfolio V4
 
-Premium black-and-white portfolio introduction and independent project showcase pages. This repository is the V4 source of truth for the portfolio introduction, navigation, project pages, cover carousels, contact actions, and resume access.
+Premium black-and-white portfolio introduction and independent project showcases. **This repository is the source of truth for Version 4.0.** All V4 homepage, route, artwork, resume, and documentation changes belong in this repository.
 
-## Main experience
+- **Live site:** https://jelvan-portfolio-introduction.pages.dev/
+- **Repository:** https://github.com/DevJel/Portfolio_Version_4.0
+- **Production branch:** `main`
+- **Contact:** [rjelvan.bdm@operavaglobal.com](mailto:rjelvan.bdm@operavaglobal.com)
+- **Resume:** [Jelvan_Ricolcol_Resume.pdf](./Jelvan_Ricolcol_Resume.pdf)
 
-- Root homepage: `index.html`
-- Nine featured project cards, each with a manually navigable cover carousel.
-- Contact action: `mailto:rjelvan.bdm@operavaglobal.com`
-- Resume: `/Jelvan_Ricolcol_Resume.pdf`
-- Every project card routes to its own V4 showcase page. No homepage or showcase navigation points to the older `portfolio.jelvan.pro` portfolio.
+## Experience
 
-## Project showcase routes
+- Responsive, premium monochrome introduction page.
+- Nine selected project cards, each with a manually navigable desktop/mobile cover carousel.
+- Nine dedicated internal V4 project routes.
+- Contact and resume actions on the introduction and project pages.
+- Local project artwork and static preview documents; no dependency on the legacy portfolio for routing or cover images.
+- Page descriptions, canonical URLs, Open Graph metadata, custom favicon, 404 page, sitemap, robots policy, and Cloudflare Pages response headers.
 
-| Project | V4 route |
-|---|---|
-| LeadMASTER | [`/showcase/leadmaster/`](./showcase/leadmaster/) |
-| PROCTORAVA | [`/showcase/proctorava/`](./showcase/proctorava/) |
-| Jels Kitchenwares | [`/showcase/jels-kitchenwares/`](./showcase/jels-kitchenwares/) |
-| HR Information System | [`/showcase/hr-information-system/`](./showcase/hr-information-system/) |
-| Master AI — Multi-Agent Workspace | [`/showcase/master-ai/`](./showcase/master-ai/) |
-| Knowledge Center System | [`/showcase/knowledge-center/`](./showcase/knowledge-center/) |
-| BOLEKpad — Personal Workspace | [`/showcase/bolekpad/`](./showcase/bolekpad/) |
-| Online Printing Store | [`/showcase/online-printing-store/`](./showcase/online-printing-store/) |
-| Developers Playground — DevAI | [`/showcase/developers-playground/`](./showcase/developers-playground/) |
+## Project routes
 
-Each route has its own visual treatment, project overview, cover carousel, and Contact / Resume actions. Live product links are included only where a product destination is known. Project cover artwork and preview assets are stored within this V4 repository.
+| # | Project | Route |
+|---:|---|---|
+| 01 | LeadMASTER | [/showcase/leadmaster/](./showcase/leadmaster/) |
+| 02 | PROCTORAVA | [/showcase/proctorava/](./showcase/proctorava/) |
+| 03 | Jels Kitchenwares | [/showcase/jels-kitchenwares/](./showcase/jels-kitchenwares/) |
+| 04 | HR Information System | [/showcase/hr-information-system/](./showcase/hr-information-system/) |
+| 05 | Master AI — Multi-Agent Workspace | [/showcase/master-ai/](./showcase/master-ai/) |
+| 06 | Knowledge Center System | [/showcase/knowledge-center/](./showcase/knowledge-center/) |
+| 07 | BOLEKpad — Personal Workspace | [/showcase/bolekpad/](./showcase/bolekpad/) |
+| 08 | Online Printing Store | [/showcase/online-printing-store/](./showcase/online-printing-store/) |
+| 09 | Developers Playground — DevAI | [/showcase/developers-playground/](./showcase/developers-playground/) |
 
 ## Repository structure
 
 ```text
-index.html
-Jelvan_Ricolcol_Resume.pdf
-assets/
-  project-covers/  # V4-local desktop and mobile project cover artwork
-  Bolekpad-Mac-Screen.html
-  Discovery-Mac-Screen.html
-  Jelhr-Mac-Screen.html
-  Jels-Kitchenwares-Mac-Screen.html
-  Leadmaster-Mac-Screen.html
-  Xcoder-Mac-Screen.html
-showcase/
-  leadmaster/index.html
-  proctorava/index.html
-  jels-kitchenwares/index.html
-  hr-information-system/index.html
-  master-ai/index.html
-  knowledge-center/index.html
-  bolekpad/index.html
-  online-printing-store/index.html
-  developers-playground/index.html
+.
+├── index.html
+├── 404.html
+├── Jelvan_Ricolcol_Resume.pdf
+├── favicon.svg
+├── robots.txt
+├── sitemap.xml
+├── _headers
+├── assets/
+│   ├── project-covers/       # V4-local desktop/mobile artwork
+│   └── *-Mac-Screen.html     # Static visual preview documents
+├── showcase/                 # Nine independent project pages
+├── docs/
+│   ├── CONTENT-GUIDE.md
+│   └── DEPLOYMENT.md
+├── scripts/validate-site.mjs
+├── .github/workflows/quality.yml
+├── CONTRIBUTING.md
+└── SECURITY.md
 ```
-
-## Showcase limitations
-
-- Showcase pages are portfolio presentations. They do not imply that every illustrated feature is currently available in a live production environment.
-- Embedded dashboard screens are visual previews; they do not connect to production APIs or databases.
-- No production secrets, customer records, or authentication credentials belong in this repository.
 
 ## Run locally
 
-Open `index.html` or any `showcase/<project>/index.html`. The site is static HTML and requires no build process.
+No package manager, framework build, or runtime service is required. Open `index.html` directly, or serve the repository root:
 
-## Production references
+```bash
+python3 -m http.server 8080
+```
 
-- V4 Pages site: [https://jelvan-portfolio-introduction.pages.dev](https://jelvan-portfolio-introduction.pages.dev)
-- V4 repository: [https://github.com/DevJel/Portfolio_Version_4.0](https://github.com/DevJel/Portfolio_Version_4.0)
+Then open http://localhost:8080/.
 
-## Updating
+## Quality checks
 
-Keep all V4 introduction and showcase changes in this repository. Update project preview media only with approved, sanitized assets. Do not move these V4 routes or homepage changes into another portfolio repository.
+Run the dependency-free Node.js validator:
+
+```bash
+node scripts/validate-site.mjs
+```
+
+GitHub Actions runs this check on pushes and pull requests targeting `main`.
+
+## Deployment
+
+Cloudflare Pages should publish the repository root directly:
+
+- Project: `jelvan-portfolio-introduction`
+- Repository: `DevJel/Portfolio_Version_4.0`
+- Production branch: `main`
+- Framework preset: none / static HTML
+- Build command: none
+- Build output directory: repository root
+
+See [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md). A successful GitHub commit or workflow does not prove Cloudflare has deployed it; verify the deployed commit SHA in Cloudflare Pages.
+
+## Presentation and privacy
+
+- Showcase pages are portfolio presentations. They do not imply every illustrated feature is available in a live production environment.
+- Static HTML previews do not connect to production APIs, accounts, or databases.
+- Do not commit API keys, passwords, tokens, customer records, private screenshots, or production credentials.
+- Login and dashboard imagery must remain sanitized, non-functional presentation material.
+- Only approved, privacy-safe project assets may be published.
+
+## V4 maintenance rules
+
+- **V4 only:** make these changes in `DevJel/Portfolio_Version_4.0`.
+- Keep navigation and project-card destinations within this V4 site.
+- Do not redirect project routes to the older portfolio.
+- Keep project cover artwork self-contained under `assets/`.
+- Update this README and `sitemap.xml` when adding or renaming a project.
+- No license is declared. Do not assume the contents are licensed for reuse.
