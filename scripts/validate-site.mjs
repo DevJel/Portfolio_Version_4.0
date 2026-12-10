@@ -40,6 +40,10 @@ for (const file of ["index.html","404.html","Jelvan_Ricolcol_Resume.pdf","favico
   if (!exists(file)) errors.push("Missing required root file: " + file);
 }
 for (const route of routes) if (!exists(route)) errors.push("Missing project route: " + route);
+for (const route of routes) {
+  const html = exists(route) ? fs.readFileSync(path.join(root,route),"utf8") : "";
+  if (!html.includes('/assets/v4-navigation.css') || !html.includes('/assets/v4-navigation.js')) errors.push(route + ": missing shared V4 menu");
+}
 const htmlFiles = walk(root).filter(file => file.endsWith(".html") && !path.relative(root, file).startsWith("assets" + path.sep));
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
